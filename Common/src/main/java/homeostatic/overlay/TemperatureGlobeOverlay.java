@@ -39,12 +39,23 @@ public class TemperatureGlobeOverlay extends Overlay {
         if (player == null) return;
 
         Services.PLATFORM.getTemperatureData(player).ifPresent(data -> {
-            int offsetX = Alignment.getX(ConfigHandler.Client.globePosition(), scaledWidth, ICON_WIDTH,
-                ConfigHandler.Client.globeOffsetX());
-            int pY = Alignment.getY(ConfigHandler.Client.globePosition(), scaledHeight, ConfigHandler.Client.globeOffsetY());
+            Alignment.AlignmentType globePos = ConfigHandler.Client.newOverlay()
+                ? ConfigHandler.Client.newOverlayGlobePosition()
+                : ConfigHandler.Client.globePosition();
+            int globeOffX = ConfigHandler.Client.newOverlay()
+                ? ConfigHandler.Client.newOverlayGlobeOffsetX()
+                : ConfigHandler.Client.globeOffsetX();
+            int globeOffY = ConfigHandler.Client.newOverlay()
+                ? ConfigHandler.Client.newOverlayGlobeOffsetY()
+                : ConfigHandler.Client.globeOffsetY();
+            int globeTextOffY = ConfigHandler.Client.newOverlay()
+                ? ConfigHandler.Client.newOverlayGlobeTextOffsetY()
+                : ConfigHandler.Client.globeTextOffsetY();
+
+            int offsetX = Alignment.getX(globePos, scaledWidth, ICON_WIDTH, globeOffX);
+            int pY = Alignment.getY(globePos, scaledHeight, globeOffY);
             float textScale = 0.5F;
-            int textOffsetY = Alignment.getIconTextY(ConfigHandler.Client.globePosition(), scaledHeight,
-                ConfigHandler.Client.globeTextOffsetY(), textScale);
+            int textOffsetY = Alignment.getIconTextY(globePos, scaledHeight, globeTextOffY, textScale);
             int pV;
             int localPV;
             int pUOffset = 80; // sprite X offset
@@ -56,10 +67,10 @@ public class TemperatureGlobeOverlay extends Overlay {
                 ConfigHandler.Client.useFahrenheit()));
 
             AtomicBoolean showTemperature = new AtomicBoolean(ConfigHandler.Common.showTemperatureValues());
-            int coreOffsetX = Alignment.getIconTextX(ConfigHandler.Client.globePosition(), scaledWidth,
-                mc.font.width(coreTempSmall), ConfigHandler.Client.globeOffsetX(), textScale, ICON_WIDTH);
-            int localOffsetX = Alignment.getIconTextX(ConfigHandler.Client.globePosition(), scaledWidth,
-                mc.font.width(localTemp), ConfigHandler.Client.globeOffsetX(), textScale, ICON_WIDTH);
+            int coreOffsetX = Alignment.getIconTextX(globePos, scaledWidth,
+                mc.font.width(coreTempSmall), globeOffX, textScale, ICON_WIDTH);
+            int localOffsetX = Alignment.getIconTextX(globePos, scaledWidth,
+                mc.font.width(localTemp), globeOffX, textScale, ICON_WIDTH);
             Tuple<TemperatureRange, Integer> localRangeStep = TempHelper.getLocalTemperatureRangeStep(data.getLocalTemperature());
             Tuple<TemperatureRange, Integer> coreRangeStep = TempHelper.getBodyTemperatureRangeStep(data.getCoreTemperature());
             pV = getTempOffset(coreRangeStep);

@@ -52,6 +52,14 @@ public class ConfigHandler {
         public final WhiteNoiseConfigSpec.EnumValue<Alignment.AlignmentType> waterBarPosition;
         public final WhiteNoiseConfigSpec.IntValue waterBarOffsetX;
         public final WhiteNoiseConfigSpec.IntValue waterBarOffsetY;
+        public final WhiteNoiseConfigSpec.BooleanValue newOverlay;
+        public final WhiteNoiseConfigSpec.EnumValue<Alignment.AlignmentType> newOverlayWaterPosition;
+        public final WhiteNoiseConfigSpec.IntValue newOverlayWaterOffsetX;
+        public final WhiteNoiseConfigSpec.IntValue newOverlayWaterOffsetY;
+        public final WhiteNoiseConfigSpec.EnumValue<Alignment.AlignmentType> newOverlayGlobePosition;
+        public final WhiteNoiseConfigSpec.IntValue newOverlayGlobeOffsetX;
+        public final WhiteNoiseConfigSpec.IntValue newOverlayGlobeOffsetY;
+        public final WhiteNoiseConfigSpec.IntValue newOverlayGlobeTextOffsetY;
         public final WhiteNoiseConfigSpec.DoubleValue condensationOpacity;
         public final WhiteNoiseConfigSpec.IntValue condensationMin;
         public final WhiteNoiseConfigSpec.IntValue condensationMax;
@@ -102,6 +110,30 @@ public class ConfigHandler {
             waterBarOffsetY = builder
                 .comment(getTranslation("waterbaroffsety"))
                 .defineInRange("waterBarOffsetY", 50, -500, 500);
+            newOverlay = builder
+                .comment("Set to true/on to enable vertical water bar and custom newOverlay HUD coordinates.")
+                .define("newOverlay", false);
+            newOverlayWaterPosition = builder
+                .comment("Position of the vertical Water Bar HUD when newOverlay is true.")
+                .defineEnum("newOverlayWaterPosition", Alignment.AlignmentType.BOTTOMRIGHT);
+            newOverlayWaterOffsetX = builder
+                .comment("Water Bar HUD X offset when newOverlay is true.")
+                .defineInRange("newOverlayWaterOffsetX", 23, -500, 500);
+            newOverlayWaterOffsetY = builder
+                .comment("Water Bar HUD Y offset when newOverlay is true.")
+                .defineInRange("newOverlayWaterOffsetY", 13, -500, 500);
+            newOverlayGlobePosition = builder
+                .comment("Position of the Temperature Globe HUD when newOverlay is true.")
+                .defineEnum("newOverlayGlobePosition", Alignment.AlignmentType.BOTTOMRIGHT);
+            newOverlayGlobeOffsetX = builder
+                .comment("Temperature Globe HUD X offset when newOverlay is true.")
+                .defineInRange("newOverlayGlobeOffsetX", 6, -500, 500);
+            newOverlayGlobeOffsetY = builder
+                .comment("Temperature Globe HUD Y offset when newOverlay is true.")
+                .defineInRange("newOverlayGlobeOffsetY", 98, -500, 500);
+            newOverlayGlobeTextOffsetY = builder
+                .comment("Temperature Globe text Y offset when newOverlay is true.")
+                .defineInRange("newOverlayGlobeTextOffsetY", 186, -500, 500);
             condensationOpacity = builder
                 .comment(getTranslation("condensationopacity"))
                 .defineInRange("condensationOpacity", 0.5, 0.0, 1.0);
@@ -175,6 +207,38 @@ public class ConfigHandler {
 
         public static int waterBarOffsetY() {
             return CLIENT.waterBarOffsetY.get();
+        }
+
+        public static boolean newOverlay() {
+            return CLIENT.newOverlay.get();
+        }
+
+        public static Alignment.AlignmentType newOverlayWaterPosition() {
+            return CLIENT.newOverlayWaterPosition.get();
+        }
+
+        public static int newOverlayWaterOffsetX() {
+            return CLIENT.newOverlayWaterOffsetX.get();
+        }
+
+        public static int newOverlayWaterOffsetY() {
+            return CLIENT.newOverlayWaterOffsetY.get();
+        }
+
+        public static Alignment.AlignmentType newOverlayGlobePosition() {
+            return CLIENT.newOverlayGlobePosition.get();
+        }
+
+        public static int newOverlayGlobeOffsetX() {
+            return CLIENT.newOverlayGlobeOffsetX.get();
+        }
+
+        public static int newOverlayGlobeOffsetY() {
+            return CLIENT.newOverlayGlobeOffsetY.get();
+        }
+
+        public static int newOverlayGlobeTextOffsetY() {
+            return CLIENT.newOverlayGlobeTextOffsetY.get();
         }
 
         public static float condensationOpacity() {

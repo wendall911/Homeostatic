@@ -1,0 +1,11 @@
+feat: relocate HUD for RealisticInventory+ and fix Windows builds
+
+HUD Overhaul:
+- Add `newOverlay` toggle in client config for vertical HUD layout.
+- Implement custom X/Y offset configs (defaulting to 23x13) for precise UI positioning.
+- Change water bar rendering to a vertical stack when `newOverlay` is active.
+- Align temperature globe and text coordinates seamlessly with the new layout.
+- Clear center-bottom screen space to ensure flawless UI integration with RealisticInventory+.
+
+Build Fix:
+- Add missing `gradlew.bat` wrapper so Windows users can actually compile the fucking mod without reinventing the wheel.
