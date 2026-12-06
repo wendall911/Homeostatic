@@ -56,7 +56,7 @@ public class OverlayManager {
     }
 
     public void renderWaterOverlay(GuiGraphicsExtractor guiGraphics, int rightHeight) {
-        if (ConfigHandler.Client.forceWaterBarPosition()) {
+        if (ConfigHandler.Client.newOverlay() || ConfigHandler.Client.forceWaterBarPosition()) {
             rightHeight = 0;
         }
 
@@ -73,6 +73,10 @@ public class OverlayManager {
     }
 
     public void renderHydrationOverlay(GuiGraphicsExtractor guiGraphics, int rightHeight) {
+        if (ConfigHandler.Client.newOverlay() || ConfigHandler.Client.forceWaterBarPosition()) {
+            rightHeight = 0;
+        }
+
         render(guiGraphics, hydrationOverlay, false, rightHeight);
     }
 

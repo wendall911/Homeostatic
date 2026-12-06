@@ -163,9 +163,18 @@ public class WaterHelper {
         int pV = 0;
         int pU = 0;
         int pUOffset = 0;
+        boolean vertical = ConfigHandler.Client.newOverlay();
+        int stepY = 0;
 
-        if (ConfigHandler.Client.forceWaterBarPosition()) {
-            offsetX = Alignment.getX(ConfigHandler.Client.globePosition(), scaledWidth, 9,
+        if (vertical) {
+            Alignment.AlignmentType pos = ConfigHandler.Client.newOverlayWaterPosition();
+            offsetX = Alignment.getX(pos, scaledWidth, WaterHud.BAR_WIDTH,
+                    ConfigHandler.Client.newOverlayWaterOffsetX());
+            offsetY = Alignment.getY(pos, scaledHeight, ConfigHandler.Client.newOverlayWaterOffsetY());
+            stepY = pos.name().startsWith("BOTTOM") ? -8 : 8;
+        }
+        else if (ConfigHandler.Client.forceWaterBarPosition()) {
+            offsetX = Alignment.getX(ConfigHandler.Client.waterBarPosition(), scaledWidth, 9,
                     ConfigHandler.Client.waterBarOffsetX());
             offsetY = Alignment.getY(ConfigHandler.Client.waterBarPosition(), scaledHeight, ConfigHandler.Client.waterBarOffsetY());
         }
@@ -182,11 +191,25 @@ public class WaterHelper {
         }
 
         for (int i = 0; i < 10; ++i) {
-            int pX = offsetX - i * 8 - 9;
+            int pX;
+
+            if (vertical) {
+                pX = offsetX;
+                pY = offsetY + i * stepY;
+            }
+            else {
+                pX = offsetX - i * 8 - 9;
+            }
+
             guiGraphics.blit(RenderPipelines.GUI_TEXTURED, sprite, pX, pY, pUOffset + 36, pV, WaterHud.BAR_WIDTH, WaterHud.BAR_HEIGHT, 256, 256);
 
             if (waterSaturationLevel <= 0.0F && tickCount % (waterLevel * 3 + 1) == 0) {
-                pY = offsetY + (Homeostatic.RANDOM.nextInt(3) - 1);
+                if (vertical) {
+                    pX += Homeostatic.RANDOM.nextInt(3) - 1;
+                }
+                else {
+                    pY = offsetY + (Homeostatic.RANDOM.nextInt(3) - 1);
+                }
             }
 
             if (i * 2 + 1 < waterLevel) {
